@@ -1,19 +1,13 @@
 import { MongoClient, type Db } from 'mongodb';
 
-const uri = process.env.MONGODB_URI;
-const dbName = process.env.MONGODB_DB || 'test';
+const uri =
+  'mongodb+srv://bfwzking10_db_user:bPeDsCtPFIWqfR4K@cluster0.wk4hwgk.mongodb.net/?appName=Cluster0';
+const dbName = 'test';
 
-if (!uri) {
-  console.warn('[mongo] MONGODB_URI is not set');
-}
-
-const client = uri ? new MongoClient(uri) : null;
+const client = new MongoClient(uri);
 let connectPromise: Promise<MongoClient> | null = null;
 
 export async function connectToMongoDB(): Promise<MongoClient> {
-  if (!client) {
-    throw new Error('MONGODB_URI is not configured');
-  }
   if (!connectPromise) {
     connectPromise = client.connect().then((c) => {
       console.log('You successfully connected to MongoDB!');
@@ -29,7 +23,6 @@ export async function getDb(): Promise<Db> {
 }
 
 export async function disconnectFromMongoDB(): Promise<void> {
-  if (!client) return;
   await client.close();
   connectPromise = null;
 }

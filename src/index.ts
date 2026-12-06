@@ -43,11 +43,6 @@ app.get('/', (_req, res) => {
 });
 
 async function main() {
-  if (!process.env.MONGODB_URI) {
-    console.error('[boot] MONGODB_URI missing, cannot start vote service');
-    process.exit(1);
-  }
-
   try {
     await connectToMongoDB();
     const db = await getDb();
